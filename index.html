@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hồ Sơ Cấm</title>
+
+<style>
+body{
+    margin:0;
+    font-family: system-ui, sans-serif;
+    background:#080808;
+    color:#e0e0e0;
+}
+
+header{
+    text-align:center;
+    padding:16px;
+    font-size:22px;
+    letter-spacing:2px;
+    background:#0d0d0d;
+    border-bottom:1px solid #1f1f1f;
+}
+
+.container{
+    max-width:720px;
+    margin:auto;
+    padding:14px;
+}
+
+.card{
+    background:#0f0f0f;
+    border:1px solid #1f1f1f;
+    border-radius:12px;
+    padding:14px;
+    margin-bottom:16px;
+}
+
+h2{
+    margin:0 0 8px;
+    font-size:18px;
+}
+
+p{
+    font-size:14px;
+    color:#b5b5b5;
+}
+
+button{
+    background:#140808;
+    color:#eee;
+    border:1px solid #3a0f0f;
+    padding:10px 14px;
+    border-radius:10px;
+    font-size:14px;
+}
+
+button:active{
+    background:#2a0f0f;
+}
+
+.chapter{
+    padding:12px 0;
+    border-bottom:1px solid #1f1f1f;
+}
+
+.chapter a{
+    color:#ccc;
+    text-decoration:none;
+}
+
+.chapter a:hover{
+    color:#ffb3b3;
+}
+
+.controls{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:14px;
+}
+
+/* HIỆU ỨNG CHỮ MÁU */
+.blood{
+    color:#e6e6e6;
+    text-shadow:
+        0 0 2px #400,
+        0 0 6px #600,
+        0 0 12px #800;
+    animation: drip 3s infinite;
+}
+
+@keyframes drip{
+    0%{ text-shadow:0 0 2px #400;}
+    50%{ text-shadow:0 2px 8px #800;}
+    100%{ text-shadow:0 0 2px #400;}
+}
+
+.content{
+    font-size:18px;
+    line-height:1.75;
+    white-space:pre-line;
+    animation: fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0}
+    to{opacity:1}
+}
+</style>
+</head>
+
+<body>
+
+<header id="header">HỒ SƠ CẤM</header>
+<div class="container" id="app"></div>
+
+<script>
+const story = {
+    name: "Khủng Bố Sống Lại",
+    desc: "Một hồ sơ không nên mở. Một câu chuyện không nên đọc hết.",
+    chapters:[
+        {
+            title:"Hồ sơ 001 – 12 giờ trước",
+            content:
+`Tô An mở mắt.
+
+Không có tiếng gió.
+Không có tiếng người.
+
+Đồng hồ treo tường dừng ở 5:00.
+
+Hắn biết rõ.
+Mình đến sớm mười hai giờ.`
+        },
+        {
+            title:"Hồ sơ 002 – Trường số 7",
+            content:
+`Cổng trường khép hờ.
+
+Không ai đẩy.
+Nhưng nó vẫn mở.
+
+Lá cờ trên sân lay động.
+Dù không khí đứng yên.`
+        },
+        {
+            title:"Hồ sơ 003 – Điểm cảm xúc",
+            content:
+`【Thu thập giá trị cảm xúc thành công】
+
+Âm thanh vang lên trong đầu.
+Không phải ảo giác.
+
+Hệ thống đã chọn hắn.`
+        }
+    ]
+};
+
+function home(){
+    header.innerText = "HỒ SƠ CẤM";
+    app.innerHTML = `
+    <div class="card">
+        <h2>${story.name}</h2>
+        <p>${story.desc}</p>
+        <button onclick="list()">MỞ HỒ SƠ</button>
+    </div>`;
+}
+
+function list(){
+    header.innerText = story.name;
+    let html = `<div class="card"><h2>DANH SÁCH HỒ SƠ</h2></div>`;
+    story.chapters.forEach((c,i)=>{
+        html+=`
+        <div class="chapter">
+            <a href="#" onclick="read(${i})">${c.title}</a>
+        </div>`;
+    });
+    app.innerHTML = html;
+}
+
+function read(i){
+    header.innerText = story.chapters[i].title;
+    app.innerHTML = `
+    <div class="controls">
+        <button onclick="list()">⬅ QUAY LẠI</button>
+        <button onclick="read(${i+1})" ${i+1>=story.chapters.length?"disabled":""}>TIẾP ➡</button>
+    </div>
+    <div class="content blood">${story.chapters[i].content}</div>
+    `;
+    localStorage.setItem("hoso_last", i);
+}
+
+home();
+</script>
+
+</body>
+</html>
